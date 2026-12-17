@@ -20,6 +20,7 @@ class Address(SQLModel,table=True):
     floor:int=Field(sa_column=Column(Integer,nullable=False))
     house_no:int=Field(sa_column=Column(Integer,nullable=False))
     contact_no:Optional[str]=Field(default=None,sa_column=Column(String,nullable=True))
+    pin_hash:Optional[str]=Field(default=None,sa_column=Column(String,nullable=True))  # bcrypt hash of the flat's login PIN
     created_date:datetime = Field(
             sa_column=Column(TIMESTAMP(timezone=True), nullable=False, server_default=text('now()'))
         )

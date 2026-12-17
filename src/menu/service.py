@@ -11,6 +11,12 @@ class MenuService:
         menu_items = await session.exec(statement)
         return menu_items
 
+    async def get_available_items(self,session:AsyncSession):
+        statement = (select(Menu)
+                     .where(Menu.is_available==True)
+                     .order_by(Menu.section_id,Menu.sort_order,Menu.name))
+        return (await session.exec(statement)).all()
+
     async def check_if_item_exists(self,item_id:uuid.UUID,session:AsyncSession)->bool:
         item_exists = await session.get(Menu,item_id)
         if not item_exists:

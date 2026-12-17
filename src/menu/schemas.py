@@ -12,6 +12,12 @@ class ItemSchema(BaseModel):
     is_available:bool
     subtitle:str
     is_chefs_special:bool
+    # Extra fields the mobile app shows (optional so older callers are unaffected)
+    section_id:Optional[int]=None
+    food_type:Optional[FoodType]=None
+    spice_level:Optional[int]=None
+    image_url:Optional[str]=None
+    sort_order:Optional[int]=None
 
 class ItemAddSchema(BaseModel):
     name:str=Field(min_length=4)

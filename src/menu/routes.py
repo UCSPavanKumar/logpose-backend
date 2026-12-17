@@ -6,6 +6,12 @@ from .schemas import ItemUpdateSchema,ItemSchema,ItemAddSchema
 menu_router = APIRouter()
 menu_service = MenuService()
 from .schemas import ItemSchema,IngredientCreateSchema,IngredientSchema
+from src.auth.dependencies import get_current_flat
+
+@menu_router.get('/available',response_model=list[ItemSchema],dependencies=[Depends(get_current_flat)])
+async def get_available_items(session:AsyncSession=Depends(get_session)):
+    """Menu for the mobile app: available dishes only. Needs a logged-in flat."""
+    return await menu_service.get_available_items(session)
 
 @menu_router.get('/all',response_model=list[ItemSchema])
 async def get_all_items(session:AsyncSession=Depends(get_session)):

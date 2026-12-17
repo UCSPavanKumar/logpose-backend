@@ -6,6 +6,7 @@ import sqlalchemy.dialects.postgresql as pg
 from src.menu.models import Menu
 from src.address.models import Address
 from datetime import date
+from typing import Optional
 from sqlalchemy import Date
 
 class Orders(SQLModel,table=True):
@@ -19,8 +20,8 @@ class Orders(SQLModel,table=True):
                                  sa_column_kwargs={"server_default": text("'N'")})
     payment_status:str=Field(default='N',
                              sa_column_kwargs={"server_default": text("'N'")})
-    payment_ref_id:str=Field(default=None)
-    payment_date:Field(default=None,
+    payment_ref_id:Optional[str]=Field(default=None)
+    payment_date:Optional[date]=Field(default=None,
         sa_column=Column(Date, nullable=True))
 
 
