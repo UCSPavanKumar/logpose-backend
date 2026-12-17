@@ -155,3 +155,24 @@ class OrderService:
         result = await session.exec(stmt)
         return result.all()
 
+
+
+    async def my_orders(self,addr_id,session:AsyncSession):
+        """Paid orders of one flat, newest first, each with its dishes."""
+        stmt = (
+            select(Orders.order_id,Orders.order_dt,Orders.confirm_status,Orders.payment_status,
+                   Orders.payment_date,Menu.name,Menu.price,OrderItems.quantity)
+            .join(OrderItems,OrderItems.order_id==Orders.order_id)
+            .outerjoin(Menu,Menu.id==OrderItems.menu_id)
+            .where(Orders.flat==addr_id,Orders.payment_status=='Y')
+            .order_by(Orders.order_id.desc())
+        )
+        rows = (await session.exec(stmt)).all()
+        orders = {}
+        for r in rows:
+            o = orders.setdefault(r.order_id,{
+                "order_id":r.order_id,"order_dt":r.order_dt,"confirm_status":r.confirm_status,
+                "payment_status":r.payment_status,"payment_date":r.payment_date,"total":0.0,"items":[]})
+            o["items"].append({"name":r.name,"price":r.price,"quantity":r.quantity})
+            o["total"] += (r.price or 0)*r.quantity
+        return list(orders.values())

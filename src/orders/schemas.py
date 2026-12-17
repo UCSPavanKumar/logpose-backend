@@ -39,3 +39,18 @@ class OrderConfirmSchema(BaseModel):
     total_items:int
     total_amount:float
     status:str
+
+class MyOrderItemSchema(BaseModel):
+    name:Optional[str]=None
+    price:Optional[float]=None
+    quantity:int
+
+class MyOrderSchema(BaseModel):
+    """One of the logged-in flat's paid orders, for the mobile app."""
+    order_id:int
+    order_dt:date
+    confirm_status:str
+    payment_status:str
+    payment_date:Optional[date]=None
+    total:float
+    items:List[MyOrderItemSchema]

@@ -7,3 +7,6 @@ venv/
 .DS_Store
 .claude-backup/
 Claude outputs/
+
+# payment records written by the app
+data/

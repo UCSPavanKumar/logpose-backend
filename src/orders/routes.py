@@ -1,11 +1,19 @@
 from fastapi import APIRouter,Depends
 from sqlalchemy.ext.asyncio.session import AsyncSession
 from src.db.main import get_session
-from .schemas import OrderAddSchema,OrderSavedSchema,OrderListSchema,OrderConfirmSchema
+from .schemas import OrderAddSchema,OrderSavedSchema,OrderListSchema,OrderConfirmSchema,MyOrderSchema
+from src.auth.dependencies import get_current_flat
+from src.address.models import Address
 from .service import OrderService
 from datetime import date
 order_router = APIRouter()
 order_service = OrderService()
+
+
+@order_router.get('/mine',response_model=list[MyOrderSchema])
+async def my_orders(flat:Address=Depends(get_current_flat),session:AsyncSession=Depends(get_session)):
+    """The logged-in flat's paid orders (mobile app Orders tab)."""
+    return await order_service.my_orders(flat.addr_id,session)
 
 @order_router.post("/addOrder",response_model=OrderSavedSchema,status_code=201)
 async def add_order(orders:OrderAddSchema,session:AsyncSession=Depends(get_session)):

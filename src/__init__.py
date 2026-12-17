@@ -11,6 +11,7 @@ from src.recipe.routes import recipe_router
 from src.orders.routes import order_router
 from src.dashboard.routes import dash_router
 from src.auth.routes import auth_router
+from src.payments.routes import pay_router
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 
@@ -46,6 +47,7 @@ app.include_router(recipe_router,prefix=f'/api/{VERSION}/recipe')
 app.include_router(order_router,prefix=f'/api/{VERSION}/orders')
 app.include_router(dash_router,prefix=f'/api/{VERSION}/dash')
 app.include_router(auth_router,prefix=f'/api/{VERSION}/auth',tags=['auth'])
+app.include_router(pay_router,prefix=f'/api/{VERSION}/payments',tags=['payments'])
 @app.get("/", response_class=JSONResponse)
 async def index(request: Request):
     return {"message": "Inside API"}
