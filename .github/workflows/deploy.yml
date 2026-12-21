@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: action/acheckout@v4
+        uses: actions/checkout@v4
 
       - name: SSH and run commands on ec2
         env:
