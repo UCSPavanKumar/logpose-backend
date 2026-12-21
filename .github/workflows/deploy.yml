@@ -19,7 +19,7 @@ jobs:
         run: |
           echo "$SSH_KEY" > private_key.pem
           chmod 600 private_key.pem
-          ssh -T -o StrictHostKeyChecking=no -i private_key.pem "${SSH_USER}@${HOST}" 'bash -s' << 'EOF'
+          ssh -o StrictHostKeyChecking=no -i private_key.pem "${SSH_USER}@${HOST}" 'bash -s' << 'EOF'
             set -e
             cd /logpose
             git pull origin main
