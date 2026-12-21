@@ -11,15 +11,16 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: SSH and run commands on ec2
+      - name: Deploy
         env:
-          SSH_KEY: ${{secrets.EC2_SSH_KEY}}
-          HOST: ${{secrets.EC2_HOST}}
-          USER: ${{secrets.EC2_USER}}
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          HOST: ${{ secrets.HOST }}
+          SSH_USER: ${{ secrets.USER }}
         run: |
           echo "$SSH_KEY" > private_key.pem
           chmod 600 private_key.pem
-          ssh -o StrictHostKeyChecking=no -i private_key.pem "${USER}@${HOST}" <<
+          ssh -T -o StrictHostKeyChecking=no -i private_key.pem "${SSH_USER}@${HOST}" 'bash -s' << 'EOF'
+            set -e
             cd /logpose
             git pull origin main
             source ../lenv/bin/activate
