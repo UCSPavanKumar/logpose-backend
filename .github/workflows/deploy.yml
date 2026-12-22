@@ -21,6 +21,6 @@ jobs:
           script: |
             source lenv/bin/activate
             cd logpose
-            git pull origin main
+            git clone https://github.com/UCSPavanKumar/logpose-backend.git
             pip install -r requirements.txt
             fastapi dev src
