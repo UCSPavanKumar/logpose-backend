@@ -12,18 +12,15 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Deploy
-        env:
-          SSH_KEY: ${{ secrets.SSH_KEY }}
-          HOST: ${{ secrets.HOST }}
-          SSH_USER: ${{ secrets.USER }}
-        run: |
-          echo "$SSH_KEY" > private_key.pem
-          chmod 600 private_key.pem
-          ssh -i private_key.pem  ${SSH_USER}@${HOST} 'bash -s' << 'EOF'
-            set -e
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          key: ${{ secrets.SSH_KEY }}
+          host: ${{ secrets.HOST }}
+          user: ${{ secrets.USER }}
+          port: 22
+          script: |
+            source ../lenv/bin/activate
             cd /logpose
             git pull origin main
-            source ../lenv/bin/activate
             pip install -r requirements.txt
-          EOF
-          rm -f private_key.pem
+            fastapi dev src
