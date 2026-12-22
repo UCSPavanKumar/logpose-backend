@@ -14,9 +14,9 @@ jobs:
       - name: Deploy
         uses: appleboy/ssh-action@v1.0.3
         with:
-          key: ${{ secrets.SSH_KEY }}
-          host: ${{ secrets.HOST }}
-          user: ${{ secrets.USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          host: ${{ secrets.EC2_HOST }}
+          user: ${{ secrets.EC2_USER }}
           port: 22
           script: |
             source ../lenv/bin/activate
