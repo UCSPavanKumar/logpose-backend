@@ -42,7 +42,7 @@ jobs:
             echo "Deploying"
             source lenv/bin/activate
             chmod 600 ~/envs/.env
-            git pull origin main
             cd logpose-backend
+            git pull origin main
             pip install -r requirements.txt
             fastapi dev src
