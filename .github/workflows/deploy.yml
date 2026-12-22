@@ -19,6 +19,7 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           port: 22
           script: |
+            echo "Deploying"
             source lenv/bin/activate
             cd logpose
             git clone https://github.com/UCSPavanKumar/logpose-backend.git
