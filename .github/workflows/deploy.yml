@@ -20,7 +20,7 @@ jobs:
           port: 22
           script: |
             source lenv/bin/activate
-            cd /logpose
+            cd logpose
             git pull origin main
             pip install -r requirements.txt
             fastapi dev src
