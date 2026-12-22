@@ -19,7 +19,7 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           port: 22
           script: |
-            source ../lenv/bin/activate
+            source lenv/bin/activate
             cd /logpose
             git pull origin main
             pip install -r requirements.txt
