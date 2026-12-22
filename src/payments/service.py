@@ -41,7 +41,7 @@ async def append_payment_record(record: dict) -> None:
 
 def signature_ok(razorpay_order_id: str, razorpay_payment_id: str, signature: str) -> bool:
     expected = hmac.new(
-        Config.RAZR_KEY_SECRET.encode(),
+        Config.RAZR_TEST_KEY_SECRET.encode(),
         f"{razorpay_order_id}|{razorpay_payment_id}".encode(),
         hashlib.sha256,
     ).hexdigest()
@@ -71,7 +71,7 @@ class PaymentService:
             async with httpx.AsyncClient(timeout=15) as client:
                 res = await client.post(
                     RAZORPAY_ORDERS_URL,
-                    auth=(Config.RAZR_KEY_ID, Config.RAZR_KEY_SECRET),
+                    auth=(Config.RAZR_TEST_KEY_ID, Config.RAZR_TEST_KEY_SECRET),
                     json={
                         "amount": amount_paise,
                         "currency": "INR",
@@ -98,7 +98,7 @@ class PaymentService:
             "razorpay_order_id": rz["id"],
             "amount": amount_paise,
             "currency": "INR",
-            "key_id": Config.RAZR_KEY_ID,
+            "key_id": Config.RAZR_TEST_KEY_ID,
             "flat_no": format_flat_no(flat.tower, flat.floor, flat.house_no),
             "name": flat.name,
         }
