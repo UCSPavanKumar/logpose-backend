@@ -15,7 +15,7 @@ jobs:
         run: |
           cat << 'EOF' > .env
               JWT_ALGORITHM=${{ secrets.JWT_ALGORITHM}}
-              JWT_SECRET=${{secrets.JWT_SECRET_KEY}}
+              JWT_SECRET_KEY=${{secrets.JWT_SECRET_KEY}}
               DATABASE_URL=${{ secrets.DATABASE_URL}}
               RAZR_KEY_ID=${{secrets.RAZR_TEST_KEY_ID}}
               RAZR_KEY_SECRET=${{secrets.RAZR_TEST_KEY_SECRET}}
