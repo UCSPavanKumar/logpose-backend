@@ -33,13 +33,14 @@ jobs:
           strip_components: 1
 
       - name: Install Dependencies for Nginx and load conf to nginx
-        uses: appleboy/scp-action@v1
+        uses: appleboy/ssh-action@v1
         with:
           key: ${{ secrets.EC2_SSH_KEY }}
           host: ${{ secrets.EC2_HOST }}
           username: ${{ secrets.EC2_USER }}
           port: 22
           script: |
+            set -e
             if ! command -v nginx &> /dev/null; then
               sudo apt-get update && sudo apt-get install -y nginx
             fi
