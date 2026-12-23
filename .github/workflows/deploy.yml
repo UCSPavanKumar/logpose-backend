@@ -22,7 +22,7 @@ jobs:
               VERIFY_TOKEN=${{secrets.VERIFY_TOKEN}}
           EOF
 
-      - name: Copy nginnx conf file to nginx sites available
+      - name: Copy nginx conf file to nginx sites available
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.EC2_HOST }}
@@ -32,7 +32,7 @@ jobs:
           target: "/tmp/"
 
       - name: Install Dependencies for Nginx and load conf to nginx
-        uses: appleboy/scp-action@v0.1.7
+        uses: appleboy/scp-action@v1
         with:
           key: ${{ secrets.EC2_SSH_KEY }}
           host: ${{ secrets.EC2_HOST }}
