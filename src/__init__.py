@@ -48,6 +48,7 @@ app.include_router(order_router,prefix=f'/api/{VERSION}/orders')
 app.include_router(dash_router,prefix=f'/api/{VERSION}/dash')
 app.include_router(auth_router,prefix=f'/api/{VERSION}/auth',tags=['auth'])
 app.include_router(pay_router,prefix=f'/api/{VERSION}/payments',tags=['payments'])
+
 @app.get("/", response_class=JSONResponse)
 async def index(request: Request):
     return {"message": "Inside API"}

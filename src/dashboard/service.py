@@ -47,3 +47,15 @@ class DashboardService:
         Calculate sales - Food cost - Operating Expenses to arrive at per order profit
         """
         pass
+
+    async def item_wise_count(self,session:AsyncSession):
+        statement = (
+                    select(Menu.name.label("recipe_name"),
+                           func.sum(OrderItems.quantity).label("no_of_orders"),  # portions, not order lines
+                           func.sum(Menu.price*OrderItems.quantity).label("amount"))
+                    .join(Menu,Menu.id==OrderItems.menu_id)
+                    .group_by(Menu.name)
+                )
+        result = await session.exec(statement)
+        return result.all()
+

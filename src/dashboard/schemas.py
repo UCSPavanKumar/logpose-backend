@@ -23,3 +23,7 @@ class DayWiseRevenueSchema(BaseModel):
     total_amount:float
 
 
+class ItemWiseCountSchema(BaseModel):
+    recipe_name:str
+    no_of_orders:int
+    amount:float
