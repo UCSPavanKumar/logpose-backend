@@ -28,8 +28,9 @@ jobs:
           host: ${{ secrets.EC2_HOST }}
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
-          source: "./nginx/app.conf"
+          source: "nginx/app.conf"
           target: "/tmp/"
+          strip_components: 1
 
       - name: Install Dependencies for Nginx and load conf to nginx
         uses: appleboy/scp-action@v1
